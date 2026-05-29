@@ -1,0 +1,72 @@
+SAMPLE 1
+
+
+1H|\^&|||LabUMat2^LabUMat2^3.6.6.4806^1^UPA08200094|||||||P|LIS2-A2|2026021212343915
+2P|1||||APARRE, EUTROPIA9F
+3C|1|I|Low level|IA3
+4O|1|14194914^B|724^4^Operator^SAMPLE|C^^^LabStrip U11Plus GL^2369/3222^20270526235959|R||||||N|||20260212110417|||||||||||FCA
+5R|1|50560-2^^^PH|5.5|||N||F||Operator|||LabUMat255
+6R|2|50560-2^^^PH|5.5|||N||F||Operator|||LabUMat257
+7R|3|53328-1^^^GLU|norm|mg/dL||N||F||Operator|||LabUMat284
+1R|4|50555-2^^^GLU|norm|||N||F||Operator|||LabUMat2CC
+2R|5|50561-0^^^PRO|neg|mg/dL||N||F||Operator|||LabUMat203
+3R|6|57735-3^^^PRO|neg|||N||F||Operator|||LabUMat25F
+4R|7|50557-8^^^KET|neg|mg/dL||N||F||Operator|||LabUMat207
+5R|8|57734-6^^^KET|neg|||N||F||Operator|||LabUMat258
+6R|9|53327-3^^^BIL|neg|mg/dL||N||F||Operator|||LabUMat2F7
+7R|10|50551-1^^^BIL|neg|||N||F||Operator|||LabUMat267
+1R|11|50563-6^^^UBG|norm|mg/dL||N||F||Operator|||LabUMat2
+2R|12|62487-4^^^UBG|norm|||N||F||Operator|||LabUMat2FB
+3R|13|57747-8^^^BLD|neg|Ery/uL||N||F||Operator|||LabUMat2<CR><CR>2R|14|33051-4^^^BLD|neg|||N||F||Operator|||LabUMat204
+4R|15|20407-3^^^NIT|pos|||A||F||Operator|||LabUMat287
+5C|1|I|A|I<CR><CR>5R|16|50558-6^^^NIT|+|||A||F||Operator|||LabUMat2F9
+6C|1|I|A|I<CR><CR>7R|17|58805-3^^^LEU|neg|Leu/uL||N||F||Operator|||LabUMat22A
+7R|18|53316-6^^^LEU|neg|||N||F||Operator|||LabUMat285
+1R|19|16408-7^^^ASC|neg|mg/dL||N||F||Operator|||LabUMat
+2R|20|1904-2^^^ASC|neg|||N||F||Operator|||LabUMat2
+3R|21|53326-5^^^SG|1.013|||N||F||Operator|||LabUMat2
+4R|22|53326-5^^^SG||||N||F||Operator|||LabUMat2
+5R|23|50552-9^^^Turbidity|Clear|||N||F||Operator|||LabUMat208
+6R|24|50553-7^^^Color|Yellow|||N||F||Operator|||LabUMat2DD
+7L|1|N0A
+
+
+
+
+SAMPLE 2
+
+1H|\^&|||LabUMat2^LabUMat2^3.6.6.4806^1^UPA08200094|||||||P|LIS2-A2|2026021212295618
+2P|1||||DANO, LLOYD<
+3C|1|I|Low level|IA3
+4O|1|14201509^B|724^2^Operator^SAMPLE|C^^^LabStrip U11Plus GL^2369/3222^20270526235959|R||||||N|||20260212110342|||||||||||FBA
+5R|1|50560-2^^^PH|5.5|||N||F||Operator|||LabUMat255
+6R|2|50560-2^^^PH|5.5|||N||F||Operator|||LabUMat257
+7R|3|53328-1^^^GLU|norm|mg/dL||N||F||Operator|||LabUMat284
+1R|4|50555-2^^^GLU|norm|||N||F||Operator|||LabUMat2CC
+2R|5|50561-0^^^PRO|neg|mg/dL||N||F||Operator|||LabUMat203
+3R|6|57735-3^^^PRO|neg|||N||F||Operator|||LabUMat25F
+4R|7|50557-8^^^KET|50|mg/dL||A||F||Operator|||LabUMat225
+5C|1|I|A|I<CR><CR>5R|8|57734-6^^^KET|++|||A||F||Operator|||LabUMat2F1
+6C|1|I|A|I<CR><CR>7R|9|53327-3^^^BIL|neg|mg/dL||N||F||Operator|||LabUMat283
+7R|10|50551-1^^^BIL|neg|||N||F||Operator|||LabUMat267
+1R|11|50563-6^^^UBG|norm|mg/dL||N||F||Operator|||LabUMat2A6
+2R|12|62487-4^^^UBG|norm|||N||F||Operator|||LabUMat2FB
+3R|13|57747-8^^^BLD|neg|Ery/uL||N||F||Operator|||LabUMat296
+4R|14|33051-4^^^BLD|neg|||N||F||Operator|||LabUMat262
+5R|15|20407-3^^^NIT|neg|||N||F||Operator|||LabUMat27D
+6R|16|50558-6^^^NIT|neg|||N||F||Operator|||LabUMat28C
+7R|17|58805-3^^^LEU|neg|Leu/uL||N||F||Operator|||LabUMat29F
+1R|18|53316-6^^^LEU|neg|||N||F||Operator|||LabUMat27F
+2R|19|16408-7^^^ASC|100|mg/dL||N||F||Operator|||LabUMat27E
+3R|20|1904-2^^^ASC|+++|||N||F||Operator|||LabUMat27A
+4R|21|53326-5^^^SG|1.027|||N||F||Operator|||LabUMat2EE
+5R|22|53326-5^^^SG||||N||F||Operator|||LabUMat2F8
+6R|23|50552-9^^^Turbidity|Clear|||N||F||Operator|||LabUMat209
+7R|24|50553-7^^^Color|Yellow|||N||F||Operator|||LabUMat2DE
+1L|1|N04
+
+
+
+
+
+

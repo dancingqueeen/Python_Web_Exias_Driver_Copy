@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-03-19 16:50:50",
+  "tests": [
+    {
+      "name": "Ping to database host",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 19.989490509033203
+    },
+    {
+      "name": "Port 3307 connectivity",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 0.99945068359375
+    },
+    {
+      "name": "Basic MySQL connection",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 21.21257781982422
+    },
+    {
+      "name": "Connect to database 'machine_data'",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 22.02630043029785
+    },
+    {
+      "name": "Connect via localhost",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 4.988670349121094
+    },
+    {
+      "name": "Connect via ::1",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 29.283523559570312
+    },
+    {
+      "name": "Tables found",
+      "status": "INFO",
+      "message": "Found 3 tables: order, result, specimen",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'order'",
+      "status": "PASS",
+      "message": "10 records",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'result'",
+      "status": "PASS",
+      "message": "6 records",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'specimen'",
+      "status": "PASS",
+      "message": "248 records",
+      "time_ms": null
+    },
+    {
+      "name": "Order table columns",
+      "status": "INFO",
+      "message": "29 columns",
+      "time_ms": null
+    },
+    {
+      "name": "Critical columns in order",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Result table columns",
+      "status": "INFO",
+      "message": "26 columns",
+      "time_ms": null
+    },
+    {
+      "name": "Critical columns in result",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Specimen table",
+      "status": "PASS",
+      "message": "248 mappings",
+      "time_ms": null
+    },
+    {
+      "name": "Sample mappings",
+      "status": "INFO",
+      "message": "e.g. WBC\u2192WBC, RBC\u2192RBC, HGB\u2192HGB, HCT\u2192HCT, MCV\u2192MCV",
+      "time_ms": null
+    },
+    {
+      "name": "SELECT permission",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 0.0
+    },
+    {
+      "name": "Permission tests",
+      "status": "FAIL",
+      "message": "Unread result found",
+      "time_ms": null
+    },
+    {
+      "name": "Orphaned results",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Duplicate sample_ids",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Recent results (7 days)",
+      "status": "INFO",
+      "message": "6 records",
+      "time_ms": null
+    },
+    {
+      "name": "Average query time",
+      "status": "PASS",
+      "message": "0.2ms",
+      "time_ms": null
+    },
+    {
+      "name": "Connection time",
+      "status": "PASS",
+      "message": "18.0ms",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 1/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 2/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 3/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 4/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 5/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 6/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 7/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 8/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 9/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 10/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Opened 10 connections",
+      "status": "PASS",
+      "message": "147ms",
+      "time_ms": null
+    }
+  ],
+  "errors": [
+    "Permission tests: Unread result found"
+  ],
+  "warnings": [],
+  "passed": 28,
+  "failed": 1
+}

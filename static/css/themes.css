@@ -1,0 +1,107 @@
+/* ==========================================================================
+   SBSI Gateway Monitor - Theme Styles
+   Dark/Light Theme Switching
+   ========================================================================== */
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --primary: #4DC3FF;
+    --primary-light: #7DD3FC;
+    --primary-dark: #00A3E0;
+    --accent: #00A3E0;
+    --accent-light: #4DC3FF;
+
+    --success: #34d399;
+    --success-light: #064e3b;
+    --warning: #fbbf24;
+    --warning-light: #78350f;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --info: #60a5fa;
+    --info-light: #1e3a8a;
+
+    --raw-color: #7dd3fc;
+    --error-color: #fca5a5;
+    --system-color: #4ade80;
+
+    --background: #0f172a;
+    --dark: #f1f5f9;
+    --dark-gray: #e2e8f0;
+    --gray: #cbd5e1;
+    --light-gray: #94a3b8;
+    --border: #334155;
+    --white: #1e293b;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+}
+
+/* Dark Theme Specific Styles */
+[data-theme="dark"] .card {
+    background: var(--white);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .card-header {
+    background: linear-gradient(to right, #1e293b, #0f172a);
+    border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .terminal {
+    background: #000000;
+}
+
+[data-theme="dark"] .terminal-header {
+    background: #0f172a;
+}
+
+[data-theme="dark"] .table th {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .table td {
+    border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .form-control {
+    background: #1e293b;
+    border-color: var(--border);
+    color: var(--dark);
+}
+
+[data-theme="dark"] .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(77, 195, 255, 0.2);
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: #1e293b;
+    border-color: var(--border);
+    color: var(--dark);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background: #334155;
+}
+
+/* Dark Theme Toggle Animation */
+[data-theme="dark"] .theme-toggle i.fa-sun {
+    color: var(--warning);
+}
+
+[data-theme="dark"] .theme-toggle i.fa-moon {
+    color: var(--gray);
+}
+
+/* Smooth Theme Transition */
+* {
+    transition: background-color var(--transition-normal),
+                border-color var(--transition-normal),
+                color var(--transition-normal),
+                box-shadow var(--transition-normal);
+}

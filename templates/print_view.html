@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SBSI Results - Print View</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #00007A;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th {
+            background: #f0f0f0;
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        .no-print {
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            background: #00007A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #2A2A9E;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>SBSI Gateway Results</h1>
+    <p>Generated: {{ generated_date }}</p>
+    <p>Total Results: {{ results|length }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sample ID</th>
+                <th>Patient Name</th>
+                <th>Test Code</th>
+                <th>Result</th>
+                <th>Units</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.sample_id }}</td>
+                <td>{{ r.patient_name }}</td>
+                <td>{{ r.test_code }}</td>
+                <td>{{ r.measurement }}</td>
+                <td>{{ r.units }}</td>
+                <td>{{ r.date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        SBSI Gateway Monitor - Medical Laboratory Middleware
+    </div>
+
+    <div class="no-print">
+        <button onclick="window.print()">Print</button>
+        <button onclick="window.close()">Close</button>
+    </div>
+</body>
+</html>

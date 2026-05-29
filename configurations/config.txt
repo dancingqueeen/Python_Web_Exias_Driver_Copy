@@ -1,0 +1,16 @@
+{
+    "machine": {
+        "ip": "192.168.20.1",
+        "port": 5001,
+        "name": "exias",
+        "serial_number": "2271"
+    },
+    "database": {
+        "ip": "127.0.0.1",
+        "port": 3307,
+        "name": "machine_data",
+        "user": "root",
+        "password": "SBS!.Wisdom"
+    },
+    "log_file": "middleware.log"
+}

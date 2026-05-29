@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+
+{% block title %}Configuration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .config-section {
+        background: var(--white);
+        border-radius: var(--border-radius-lg);
+        border: 1px solid var(--border);
+        margin-bottom: var(--spacing-xl);
+        overflow: hidden;
+    }
+
+    .section-header {
+        background: var(--background);
+        padding: var(--spacing-lg);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
+    .section-header i {
+        font-size: 1.5rem;
+        color: var(--primary);
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+    }
+
+    .section-body {
+        padding: var(--spacing-xl);
+    }
+
+    .connection-test {
+        margin-top: var(--spacing-lg);
+        padding-top: var(--spacing-lg);
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+    }
+
+    .test-result {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--border-radius);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .test-result.success {
+        background: var(--success-light);
+        color: var(--success);
+    }
+
+    .test-result.error {
+        background: var(--danger-light);
+        color: var(--danger);
+    }
+
+    .password-field {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: var(--spacing-md);
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--gray);
+        cursor: pointer;
+    }
+
+    .password-toggle:hover {
+        color: var(--primary);
+    }
+
+    .action-bar {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-xl);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 style="color: var(--primary); margin-bottom: var(--spacing-xl);">
+    <i class="fas fa-cog"></i>
+    System Configuration
+</h1>
+
+<form method="POST" id="configForm">
+    <!-- Analyzer Hardware Section -->
+    <div class="config-section">
+        <div class="section-header">
+            <i class="fas fa-microscope"></i>
+            <h2>Analyzer Hardware Configuration</h2>
+        </div>
+        
+        <div class="section-body">
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label">IP Address</label>
+                    <input type="text" name="m_ip" class="form-control" 
+                           value="{{ config.machine.ip }}" required
+                           pattern="^([0-9]{1,3}\.){3}[0-9]{1,3}$"
+                           title="Please enter a valid IP address">
+                    <div class="form-hint">Enter the analyzer's IP address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">TCP Port</label>
+                    <input type="number" name="m_port" class="form-control" 
+                           value="{{ config.machine.port }}" required
+                           min="1" max="65535">
+                    <div class="form-hint">Port number (1-65535)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Model Name</label>
+                    <input type="text" name="m_name" class="form-control" 
+                           value="{{ config.machine.name }}" required>
+                    <div class="form-hint">Analyzer model/name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Serial Number</label>
+                    <input type="text" name="m_sn" class="form-control" 
+                           value="{{ config.machine.serial_number }}" required>
+                    <div class="form-hint">Unique identifier for this analyzer</div>
+                </div>
+            </div>
+            
+            <div class="connection-test">
+                <button type="button" class="btn btn-secondary" onclick="testConnection('machine')">
+                    <i class="fas fa-plug"></i>
+                    Test Connection
+                </button>
+                <div id="machineTestResult" class="test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Server Section -->
+    <div class="config-section">
+        <div class="section-header">
+            <i class="fas fa-database"></i>
+            <h2>Database Server Configuration</h2>
+        </div>
+        
+        <div class="section-body">
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label">Host IP</label>
+                    <input type="text" name="d_ip" class="form-control" 
+                           value="{{ config.database.ip }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Port</label>
+                    <input type="number" name="d_port" class="form-control" 
+                           value="{{ config.database.port }}" required
+                           min="1" max="65535">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Database Name</label>
+                    <input type="text" name="d_name" class="form-control" 
+                           value="{{ config.database.name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="d_user" class="form-control" 
+                           value="{{ config.database.user }}" required>
+                </div>
+                
+                <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label">Password</label>
+                    <div class="password-field">
+                        <input type="password" name="d_pass" id="dbPassword" 
+                               class="form-control" value="{{ config.database.password }}" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('dbPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="password-field">
+                        <input type="password" id="confirmPassword" class="form-control" 
+                               value="{{ config.database.password }}" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="connection-test">
+                <button type="button" class="btn btn-secondary" onclick="testConnection('database')">
+                    <i class="fas fa-plug"></i>
+                    Test Connection
+                </button>
+                <div id="databaseTestResult" class="test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+            <i class="fas fa-undo"></i>
+            Reset
+        </button>
+        <button type="button" class="btn btn-outline" onclick="backupConfig()">
+            <i class="fas fa-download"></i>
+            Backup
+        </button>
+        <button type="button" class="btn btn-outline" onclick="restoreConfig()">
+            <i class="fas fa-upload"></i>
+            Restore
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Save Configuration
+        </button>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function testConnection(type) {
+    const resultDiv = document.getElementById(type + 'TestResult');
+    resultDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
+    resultDiv.className = 'test-result';
+    
+    try {
+        const config = getConfigData();
+        const response = await fetch(`/api/test/${type}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(config)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            resultDiv.innerHTML = '<i class="fas fa-check-circle"></i> ' + (data.message || 'Connection successful');
+            resultDiv.className = 'test-result success';
+        } else {
+            const errorMsg = data.message || data.error || 'Connection failed';
+            resultDiv.innerHTML = '<i class="fas fa-times-circle"></i> ' + errorMsg;
+            resultDiv.className = 'test-result error';
+        }
+    } catch (error) {
+        resultDiv.innerHTML = '<i class="fas fa-times-circle"></i> Connection failed: ' + error.message;
+        resultDiv.className = 'test-result error';
+    }
+}
+
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    const type = field.type === 'password' ? 'text' : 'password';
+    field.type = type;
+}
+
+function getConfigData() {
+    return {
+        machine: {
+            ip: document.querySelector('[name="m_ip"]').value,
+            port: document.querySelector('[name="m_port"]').value,
+            name: document.querySelector('[name="m_name"]').value,
+            serial_number: document.querySelector('[name="m_sn"]').value
+        },
+        database: {
+            ip: document.querySelector('[name="d_ip"]').value,
+            port: document.querySelector('[name="d_port"]').value,
+            name: document.querySelector('[name="d_name"]').value,
+            user: document.querySelector('[name="d_user"]').value,
+            password: document.querySelector('[name="d_pass"]').value
+        }
+    };
+}
+
+function resetForm() {
+    if (confirm('Reset all changes?')) {
+        location.reload();
+    }
+}
+
+async function backupConfig() {
+    try {
+        const response = await fetch('/api/config/backup');
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sbsi_config_backup_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+    } catch (error) {
+        alert('Backup failed: ' + error);
+    }
+}
+
+// FIXED: Actual restore that calls the API
+async function restoreConfig() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+
+    input.onchange = async (e) => {
+        const file = e.target.files[0];
+        const text = await file.text();
+
+        try {
+            // Call the actual RESTORE API endpoint
+            const formData = new FormData();
+            formData.append('file', new Blob([text], {type: 'application/json'}), 'config.json');
+
+            const response = await fetch('/api/config/restore', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                alert('Configuration restored successfully!');
+                location.reload();
+            } else {
+                alert('Restore failed: ' + (result.error || 'Unknown error'));
+            }
+        } catch (error) {
+            alert('Invalid backup file: ' + error);
+        }
+    };
+    
+    input.click();
+}
+
+// Password match validation
+document.getElementById('configForm').addEventListener('submit', (e) => {
+    const password = document.querySelector('[name="d_pass"]').value;
+    const confirm = document.getElementById('confirmPassword').value;
+    
+    if (password !== confirm) {
+        e.preventDefault();
+        alert('Passwords do not match');
+    }
+});
+</script>
+{% endblock %}

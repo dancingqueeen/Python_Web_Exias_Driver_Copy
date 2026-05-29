@@ -1,0 +1,546 @@
+{% extends "base.html" %}
+
+{% block title %}Data Archive{% endblock %}
+
+{% block extra_css %}
+<style>
+    .archive-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .search-section {
+        display: flex;
+        gap: var(--spacing-md);
+        flex: 1;
+        max-width: 600px;
+    }
+
+    .date-range {
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+        background: var(--white);
+        padding: var(--spacing-md);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .export-options {
+        display: flex;
+        gap: var(--spacing-md);
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-xs);
+        margin-top: var(--spacing-xl);
+    }
+
+    .page-item {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 1px solid var(--border);
+        background: var(--white);
+        cursor: pointer;
+        border-radius: var(--border-radius);
+        transition: all var(--transition-fast);
+    }
+
+    .page-item:hover {
+        background: var(--background);
+    }
+
+    .page-item.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .page-item.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .sparkline {
+        width: 100px;
+        height: 30px;
+    }
+
+    .batch-actions {
+        margin-bottom: var(--spacing-lg);
+        padding: var(--spacing-md);
+        background: var(--white);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border);
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="archive-header">
+    <h1 style="color: var(--primary);">
+        <i class="fas fa-archive"></i>
+        Data Archive
+    </h1>
+
+    <div class="export-options">
+        <a href="/export-csv" class="btn btn-success">
+            <i class="fas fa-file-csv"></i>
+            CSV
+        </a>
+        <!-- FIXED: Changed from /export-pdf to /export-print -->
+        <a href="/export-print" class="btn btn-secondary">
+            <i class="fas fa-print"></i>
+            Print View
+        </a>
+        <button class="btn btn-secondary" onclick="window.print()">
+            <i class="fas fa-print"></i>
+            Print
+        </button>
+    </div>
+</div>
+
+<!-- Date Range Picker -->
+<div class="date-range">
+    <i class="fas fa-calendar-alt" style="color: var(--gray);"></i>
+    <input type="date" id="startDate" class="form-control" style="width: auto;">
+    <span>to</span>
+    <input type="date" id="endDate" class="form-control" style="width: auto;">
+    <button class="btn btn-secondary" onclick="applyDateFilter()">
+        <i class="fas fa-filter"></i>
+        Apply
+    </button>
+    <button class="btn btn-outline" onclick="resetDateFilter()">
+        <i class="fas fa-undo"></i>
+        Reset
+    </button>
+</div>
+
+<!-- Search and Batch Actions -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+    <div class="search-section">
+        <input type="text" id="searchInput" class="form-control"
+               placeholder="Search by Patient Name or Sample ID..."
+               onkeyup="filterTable()">
+        <button class="btn btn-secondary" onclick="clearSearch()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="batch-actions">
+    <input type="checkbox" id="selectAll" onchange="toggleAllRows()">
+    <label for="selectAll">Select All Samples</label>
+    <button class="btn btn-sm btn-danger" onclick="deleteSelected()" title="Delete all results for selected samples">
+        <i class="fas fa-trash"></i>
+        Delete Sample Results
+    </button>
+    <button class="btn btn-sm btn-secondary" onclick="exportSelected()">
+        <i class="fas fa-download"></i>
+        Export Selected
+    </button>
+</div>
+    </div>
+
+<!-- Results Table -->
+<div class="table-container">
+    <table class="table" id="resultsTable">
+        <thead>
+            <tr>
+                <th style="width: 30px;">
+                    <input type="checkbox" id="headerCheckbox" onchange="toggleAllRows()">
+                </th>
+                <th onclick="sortTable(1)">
+                    Sample ID <i class="fas fa-sort"></i>
+                </th>
+                <th onclick="sortTable(2)">
+                    Patient Name <i class="fas fa-sort"></i>
+                </th>
+                <th onclick="sortTable(3)">
+                    Test Code <i class="fas fa-sort"></i>
+                </th>
+                <th onclick="sortTable(4)">
+                    Result <i class="fas fa-sort"></i>
+                </th>
+                <th onclick="sortTable(5)">
+                    Units <i class="fas fa-sort"></i>
+                </th>
+                <th onclick="sortTable(6)">
+                    Date <i class="fas fa-sort"></i>
+                </th>
+                <th>Trend</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            {% for r in results %}
+            <tr data-sample-id="{{ r.sample_id }}" data-test-code="{{ r.test_code }}">
+                <td>
+                    <input type="checkbox" class="row-checkbox" value="{{ r.sample_id }}">
+                </td>
+                <td><strong>{{ r.sample_id }}</strong></td>
+                <td>{{ r.patient_name }}</td>
+                <td>{{ r.test_code }}</td>
+                <td style="color: var(--primary); font-weight: 700;">{{ r.measurement }}</td>
+                <td>{{ r.units }}</td>
+                <td>{{ r.date }}</td>
+                <td>
+                    <div class="sparkline-container" data-test-code="{{ r.test_code }}" data-sample-id="{{ r.sample_id }}">
+                        <svg class="sparkline" viewBox="0 0 100 30">
+                            <!-- Sparkline will be loaded dynamically -->
+                        </svg>
+                        <div class="sparkline-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<div class="pagination" id="pagination">
+    <button class="page-item disabled" onclick="changePage('prev')">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <span class="page-item active">1</span>
+    <span class="page-item">2</span>
+    <span class="page-item">3</span>
+    <span class="page-item">4</span>
+    <span class="page-item">5</span>
+    <button class="page-item" onclick="changePage('next')">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Archive Manager Class
+class ArchiveManager {
+    constructor() {
+        this.currentPage = 1;
+        this.rowsPerPage = 20;
+        this.currentSort = { column: 6, direction: 'desc' };
+        this.selectedIds = new Set();
+        this.init();
+    }
+
+    init() {
+        this.loadSparklines();
+        this.initEventListeners();
+        this.updatePagination();
+    }
+
+    initEventListeners() {
+        const headerCheckbox = document.getElementById('headerCheckbox');
+        if (headerCheckbox) {
+            headerCheckbox.addEventListener('change', (e) => {
+                this.toggleAllRows(e.target.checked);
+            });
+        }
+
+        document.querySelectorAll('.row-checkbox').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    this.selectedIds.add(e.target.value);
+                } else {
+                    this.selectedIds.delete(e.target.value);
+                }
+                this.updateHeaderCheckbox();
+            });
+        });
+    }
+
+    async loadSparklines() {
+        const containers = document.querySelectorAll('.sparkline-container');
+
+        for (const container of containers) {
+            const testCode = container.dataset.testCode;
+            const sampleId = container.dataset.sampleId;
+            const svg = container.querySelector('.sparkline');
+
+            if (!testCode) continue;
+
+            try {
+                const url = `/api/results/trends/${encodeURIComponent(testCode)}?sample_id=${encodeURIComponent(sampleId || '')}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                this.drawSparkline(svg, data);
+            } catch (error) {
+                console.error('Failed to load sparkline:', error);
+                this.drawPlaceholder(svg);
+            }
+        }
+    }
+
+    drawSparkline(svg, data) {
+        if (!data || data.length < 2) {
+            this.drawPlaceholder(svg);
+            return;
+        }
+
+        const values = data.map(d => parseFloat(d.value) || 0);
+        const max = Math.max(...values);
+        const min = Math.min(...values);
+        const range = max - min || 1;
+
+        const points = values.map((val, i) => {
+            const x = (i / (values.length - 1)) * 100;
+            const y = 25 - ((val - min) / range) * 20;
+            return `${x},${y}`;
+        }).join(' ');
+
+        svg.innerHTML = `
+            <polyline points="${points}"
+                     stroke="var(--primary)"
+                     fill="none"
+                     stroke-width="2" />
+        `;
+    }
+
+    drawPlaceholder(svg) {
+        svg.innerHTML = `<text x="10" y="15" fill="var(--gray)" font-size="8">No data</text>`;
+    }
+
+    filterTable() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const rows = document.querySelectorAll('#tableBody tr');
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(searchTerm) ? '' : 'none';
+        });
+
+        this.updatePagination();
+    }
+
+    clearSearch() {
+        document.getElementById('searchInput').value = '';
+        this.filterTable();
+    }
+
+    sortTable(column) {
+        const tbody = document.getElementById('tableBody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        if (this.currentSort.column === column) {
+            this.currentSort.direction = this.currentSort.direction === 'asc' ? 'desc' : 'asc';
+        } else {
+            this.currentSort.column = column;
+            this.currentSort.direction = 'asc';
+        }
+
+        rows.sort((a, b) => {
+            const aVal = a.cells[column].textContent;
+            const bVal = b.cells[column].textContent;
+
+            if (column === 6) {
+                return this.currentSort.direction === 'asc'
+                    ? new Date(aVal) - new Date(bVal)
+                    : new Date(bVal) - new Date(aVal);
+            }
+
+            if (column === 4) {
+                const aNum = parseFloat(aVal) || 0;
+                const bNum = parseFloat(bVal) || 0;
+                return this.currentSort.direction === 'asc' ? aNum - bNum : bNum - aNum;
+            }
+
+            return this.currentSort.direction === 'asc'
+                ? aVal.localeCompare(bVal)
+                : bVal.localeCompare(aVal);
+        });
+
+        tbody.innerHTML = '';
+        rows.forEach(row => tbody.appendChild(row));
+    }
+
+    toggleAllRows(checked) {
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        this.selectedIds.clear();
+
+        checkboxes.forEach(cb => {
+            cb.checked = checked;
+            if (checked) {
+                this.selectedIds.add(cb.value);
+            }
+        });
+
+        this.updateHeaderCheckbox();
+    }
+
+    updateHeaderCheckbox() {
+        const headerCheckbox = document.getElementById('headerCheckbox');
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+
+        headerCheckbox.checked = allChecked;
+        headerCheckbox.indeterminate = anyChecked && !allChecked;
+    }
+
+    applyDateFilter() {
+        const start = document.getElementById('startDate').value;
+        const end = document.getElementById('endDate').value;
+
+        if (!start || !end) return;
+
+        const rows = document.querySelectorAll('#tableBody tr');
+
+        rows.forEach(row => {
+            const dateStr = row.cells[6].textContent;
+            const rowDate = new Date(dateStr).toISOString().split('T')[0];
+            row.style.display = (rowDate >= start && rowDate <= end) ? '' : 'none';
+        });
+
+        this.updatePagination();
+    }
+
+    resetDateFilter() {
+        document.getElementById('startDate').value = '';
+        document.getElementById('endDate').value = '';
+
+        const rows = document.querySelectorAll('#tableBody tr');
+        rows.forEach(row => row.style.display = '');
+        this.updatePagination();
+    }
+
+    async deleteSelected() {
+        const selected = Array.from(this.selectedIds);
+
+        if (selected.length === 0) {
+            alert('No items selected');
+            return;
+        }
+
+        if (!confirm(`Delete ${selected.length} selected items? This cannot be undone.`)) {
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/results/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids: selected })
+            });
+
+            const data = await response.json();
+            alert(data.message);
+            if (data.success) location.reload();
+
+        } catch (error) {
+            alert('Delete failed: ' + error);
+        }
+    }
+
+    exportSelected() {
+        const selected = Array.from(this.selectedIds);
+
+        if (selected.length === 0) {
+            alert('No items selected');
+            return;
+        }
+
+        window.location.href = `/export-csv?${selected.map(id => `ids=${encodeURIComponent(id)}`).join('&')}`;
+    }
+
+    changePage(direction) {
+        const rows = document.querySelectorAll('#tableBody tr');
+        const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
+        const totalPages = Math.ceil(visibleRows.length / this.rowsPerPage) || 1;
+
+        if (direction === 'next' && this.currentPage < totalPages) {
+            this.currentPage++;
+        } else if (direction === 'prev' && this.currentPage > 1) {
+            this.currentPage--;
+        }
+
+        this.updatePagination();
+    }
+
+    updatePagination() {
+        const rows = document.querySelectorAll('#tableBody tr');
+        const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
+        const totalPages = Math.ceil(visibleRows.length / this.rowsPerPage) || 1;
+
+        const start = (this.currentPage - 1) * this.rowsPerPage;
+        const end = start + this.rowsPerPage;
+
+        rows.forEach(row => {
+            if (row.style.display === 'none') return;
+            const index = Array.from(rows).indexOf(row);
+            row.style.display = (index >= start && index < end) ? '' : 'none';
+        });
+
+        this.renderPagination(totalPages);
+    }
+
+    renderPagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        if (!pagination) return;
+
+        pagination.innerHTML = '';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.className = `page-item ${this.currentPage === 1 ? 'disabled' : ''}`;
+        prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        prevBtn.onclick = () => this.changePage('prev');
+        pagination.appendChild(prevBtn);
+
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                const pageBtn = document.createElement('span');
+                pageBtn.className = `page-item ${i === this.currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => {
+                    this.currentPage = i;
+                    this.updatePagination();
+                };
+                pagination.appendChild(pageBtn);
+            } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                const ellipsis = document.createElement('span');
+                ellipsis.className = 'page-item disabled';
+                ellipsis.textContent = '...';
+                pagination.appendChild(ellipsis);
+            }
+        }
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = `page-item ${this.currentPage === totalPages ? 'disabled' : ''}`;
+        nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        nextBtn.onclick = () => this.changePage('next');
+        pagination.appendChild(nextBtn);
+    }
+}
+
+// Initialize
+let archiveManager;
+document.addEventListener('DOMContentLoaded', () => {
+    archiveManager = new ArchiveManager();
+});
+
+// Global functions
+window.filterTable = () => archiveManager?.filterTable();
+window.clearSearch = () => archiveManager?.clearSearch();
+window.sortTable = (col) => archiveManager?.sortTable(col);
+window.applyDateFilter = () => archiveManager?.applyDateFilter();
+window.resetDateFilter = () => archiveManager?.resetDateFilter();
+window.deleteSelected = () => archiveManager?.deleteSelected();
+window.exportSelected = () => archiveManager?.exportSelected();
+window.changePage = (dir) => archiveManager?.changePage(dir);
+window.toggleAllRows = function() {
+    if (archiveManager) {
+        const headerCheckbox = document.getElementById('headerCheckbox');
+        archiveManager.toggleAllRows(headerCheckbox.checked);
+    }
+};
+</script>
+{% endblock %}

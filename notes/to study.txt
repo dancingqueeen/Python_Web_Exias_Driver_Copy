@@ -1,0 +1,9 @@
+OOP
+
+inheritance
+polymorphism
+abstraction
+encapsulation
+
+architectural pattern - MCV
+

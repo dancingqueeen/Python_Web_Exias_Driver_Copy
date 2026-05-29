@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Live Monitor{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
+        background: var(--white);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border);
+    }
+
+    .status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse 2s infinite;
+    }
+
+    .status-dot.idle {
+        background: var(--danger);
+    }
+
+    .service-controls {
+        display: flex;
+        gap: var(--spacing-md);
+    }
+
+    .input-buffer textarea {
+        min-height: 200px;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        resize: vertical;
+    }
+
+    .filter-bar {
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .filter-select {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 1px solid var(--border);
+        border-radius: var(--border-radius);
+        background: var(--white);
+        font-family: var(--font-ui);
+    }
+
+    @keyframes highlight {
+        0% {
+            background-color: rgba(0, 163, 224, 0.2);
+        }
+        100% {
+            background-color: transparent;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="status-indicator">
+        <span class="status-dot {% if not active %}idle{% endif %}"></span>
+        <span>SYSTEM STATUS: <strong>{% if active %}ACTIVE{% else %}IDLE{% endif %}</strong></span>
+    </div>
+    
+    <div class="service-controls">
+        <form action="/service/start" method="post">
+            <button type="submit" class="btn btn-success" {% if active %}disabled{% endif %}>
+                <i class="fas fa-play"></i>
+                START SERVICE
+            </button>
+        </form>
+        <form action="/service/stop" method="post">
+            <button type="submit" class="btn btn-danger" {% if not active %}disabled{% endif %}>
+                <i class="fas fa-stop"></i>
+                STOP SERVICE
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <!-- Manual Input Card -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="fas fa-keyboard"></i>
+                Manual ASTM Input
+            </div>
+            <span class="badge badge-info" data-tooltip="Paste complete ASTM message">
+                <i class="fas fa-info-circle"></i>
+            </span>
+        </div>
+        
+        <form action="/ingest/manual" method="post" class="card-body">
+            <div class="form-group">
+                <textarea 
+                    name="raw_data" 
+                    class="form-control" 
+                    placeholder="Paste ASTM message here..."
+                    required
+                ></textarea>
+                <div class="form-hint">
+                    <i class="fas fa-lightbulb"></i>
+                    Press Ctrl+Enter to submit
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-upload"></i>
+                Process Transmission
+            </button>
+        </form>
+    </div>
+
+    <!-- Live Traffic Monitor -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="fas fa-terminal"></i>
+                Live Traffic Monitor
+            </div>
+            
+            <div class="filter-bar">
+                <!-- FIXED: Correct category options - removed "SYSTEM" -->
+                <select class="filter-select" id="logFilter">
+                    <option value="all">All Categories</option>
+                    <option value="raw">RAW Only</option>
+                    <option value="error">ERROR Only</option>
+                    <option value="warning">WARNING Only</option>
+                    <option value="info">INFO Only</option>
+                    <option value="success">SUCCESS Only</option>
+                </select>
+                
+                <div class="terminal-actions">
+                    <button class="terminal-action" id="clearLogs" data-tooltip="Clear logs">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="terminal-action" id="downloadLogs" data-tooltip="Download logs">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                
+                <div class="theme-toggle" style="margin: 0;">
+                    <i class="fas fa-sync-alt"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="autoRefreshToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal" id="live-terminal">
+            <div class="terminal-body">
+                {% for log in logs %}
+                <div class="terminal-entry" data-category="{{ log.category|lower }}">
+                    <span class="entry-time">[{{ log.time }}]</span>
+                    <span class="entry-category {{ log.category|lower }}">[{{ log.category }}]</span>
+                    <div class="entry-message">{{ log.message }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer Health Indicators -->
+<div style="margin-top: var(--spacing-xl); display: flex; gap: var(--spacing-xl);">
+    <div class="badge badge-info">
+        <i class="fas fa-server"></i>
+        SRV: <span id="health-service">--</span>
+    </div>
+    <div class="badge badge-info">
+        <i class="fas fa-database"></i>
+        DB: <span id="health-database">--</span>
+    </div>
+    <div style="margin-left: auto;">
+        <span class="badge" style="background: var(--primary); color: white;">
+            <i class="fas fa-network-wired"></i>
+            ENDPOINT: <span id="health-endpoint">--</span>
+        </span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

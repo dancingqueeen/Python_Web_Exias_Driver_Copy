@@ -1,0 +1,98 @@
+[2026-03-19 15:38:44] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:38:47] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:38:50] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:38:53] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:38:56] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:38:59] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:02] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:05] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:08] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:11] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:14] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:17] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:20] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:23] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:26] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:29] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:32] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:35] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:38] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:41] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:39:47] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:18] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:21] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:24] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:26] [ERROR] [DatabaseManager] Error fetching results: 1054 (42S22): Unknown column 'r.created_at' in 'field list'
+[2026-03-19 15:40:27] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:47] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:40:54] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:00] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:01] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:05] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:08] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:11] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:14] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:17] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:20] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:23] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:26] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:29] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:41] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:43] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:46] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:49] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:50] [ERROR] [DatabaseManager] Database insertion error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:41:50] [ERROR] Database insertion failed: Database error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:41:52] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:55] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:41:58] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:01] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:02] [ERROR] [DatabaseManager] Database insertion error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:42:02] [ERROR] Database insertion failed: Database error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:42:03] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:06] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:09] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:10] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:13] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:14] [ERROR] [DatabaseManager] Database insertion error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:42:14] [ERROR] Database insertion failed: Database error: 1054 (42S22): Unknown column 'updated_at' in 'field list'
+[2026-03-19 15:42:14] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:42:17] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:43:52] [ERROR] [DatabaseManager] Error fetching results: 1054 (42S22): Unknown column 'r.created_at' in 'field list'
+[2026-03-19 15:43:52] [ERROR] [DatabaseManager] Health check failed: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+[2026-03-19 15:43:52] [ERROR] Config backup failed: 'ConfigManager' object has no attribute 'export_config'
+[2026-03-19 15:43:52] [ERROR] [DatabaseManager] Error fetching results: 1054 (42S22): Unknown column 'r.created_at' in 'field list'
+[2026-03-19 15:43:52] [ERROR] [DatabaseManager] Error fetching results: 1054 (42S22): Unknown column 'r.created_at' in 'field list'
+[2026-03-19 15:43:52] [ERROR] [DatabaseManager] Delete error: 1146 (42S02): Table 'machine_data.audit_log' doesn't exist
+[2026-03-19 16:29:36] [ERROR] [DatabaseManager] Database connection error: Can not reconnect to MySQL after 1 attempt(s): 2003 (HY000): Can't connect to MySQL server on '127.0.0.1:3307' (10061)
+[2026-03-19 16:32:08] [ERROR] [DatabaseManager] Delete error: 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
+[2026-03-19 16:33:43] [ERROR] [DatabaseManager] Error fetching results: 2013 (HY000): Lost connection to MySQL server during query
+[2026-03-19 16:39:02] [ERROR] [DatabaseManager] Database insertion error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-19 16:39:02] [ERROR] Database insertion failed: Database error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-19 16:39:29] [ERROR] [DatabaseManager] Database insertion error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-19 16:39:29] [ERROR] Database insertion failed: Database error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-19 16:39:38] [ERROR] [DatabaseManager] Database insertion error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-19 16:39:38] [ERROR] Database insertion failed: Database error: 1146 (42S02): Table 'machine_data.specimen' doesn't exist
+[2026-03-23 13:47:53] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 13:47:53] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:03:44] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:03:44] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:20:26] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:20:29] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:20:32] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:20:36] [ERROR] [DatabaseManager] Database connection error: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+[2026-03-23 14:46:40] [ERROR] [DatabaseManager] Database insertion error: 1412 (HY000): Table definition has changed, please retry transaction
+[2026-03-23 14:46:40] [ERROR] Database insertion failed: Database error: 1412 (HY000): Table definition has changed, please retry transaction
+[2026-03-23 14:46:56] [ERROR] Failed to start server: [WinError 10049] The requested address is not valid in its context
+[2026-03-23 15:13:42] [ERROR] Failed to start server: [WinError 10049] The requested address is not valid in its context
+[2026-03-23 15:55:49] [ERROR] [DatabaseManager] Delete error: 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
+[2026-03-23 16:03:09] [ERROR] [DatabaseManager] Error fetching results: Failed processing format-parameters; bytearray index out of range
+[2026-03-23 16:03:18] [ERROR] Health check failed: bytearray index out of range
+[2026-03-23 16:03:20] [ERROR] [DatabaseManager] Error fetching results: Failed processing format-parameters; bytearray index out of range
+[2026-03-23 16:05:12] [ERROR] Failed to start service: Failed to bind to 192.168.20.1:5001: [WinError 10049] The requested address is not valid in its context
+[2026-03-23 16:05:16] [ERROR] Failed to start service: Failed to bind to 192.168.20.1:5001: [WinError 10049] The requested address is not valid in its context
+[2026-03-23 16:33:16] [ERROR] Failed to start service: Failed to bind to 192.168.20.1:5001: [WinError 10049] The requested address is not valid in its context
+[2026-03-23 16:55:03] [ERROR] [DatabaseManager] Database connection error: 1049 (42000): Unknown database 'machine_dataa'
+[2026-03-23 16:55:06] [ERROR] [DatabaseManager] Database connection error: 1049 (42000): Unknown database 'machine_dataa'
+[2026-03-23 16:55:06] [ERROR] [DatabaseManager] Database connection error: 1049 (42000): Unknown database 'machine_dataa'
+[2026-03-23 16:55:09] [ERROR] [DatabaseManager] Database connection error: 1049 (42000): Unknown database 'machine_dataa'

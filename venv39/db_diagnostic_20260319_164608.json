@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-03-19 16:46:08",
+  "tests": [
+    {
+      "name": "Ping to database host",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 29.80327606201172
+    },
+    {
+      "name": "Port 3307 connectivity",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 0.9992122650146484
+    },
+    {
+      "name": "Basic MySQL connection",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 54.53038215637207
+    },
+    {
+      "name": "Connect to database 'machine_data'",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 21.09551429748535
+    },
+    {
+      "name": "Connect via localhost",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 15.266895294189453
+    },
+    {
+      "name": "Connect via ::1",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 15.988826751708984
+    },
+    {
+      "name": "Tables found",
+      "status": "INFO",
+      "message": "Found 2 tables: order, result",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'order'",
+      "status": "PASS",
+      "message": "10 records",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'result'",
+      "status": "PASS",
+      "message": "6 records",
+      "time_ms": null
+    },
+    {
+      "name": "Table 'specimen'",
+      "status": "FAIL",
+      "message": "MISSING",
+      "time_ms": null
+    },
+    {
+      "name": "Order table columns",
+      "status": "INFO",
+      "message": "29 columns",
+      "time_ms": null
+    },
+    {
+      "name": "Critical columns in order",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Result table columns",
+      "status": "INFO",
+      "message": "26 columns",
+      "time_ms": null
+    },
+    {
+      "name": "Critical columns in result",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Specimen table",
+      "status": "FAIL",
+      "message": "MISSING - This will cause errors!",
+      "time_ms": null
+    },
+    {
+      "name": "SELECT permission",
+      "status": "PASS",
+      "message": "",
+      "time_ms": 0.0
+    },
+    {
+      "name": "Permission tests",
+      "status": "FAIL",
+      "message": "Unread result found",
+      "time_ms": null
+    },
+    {
+      "name": "Orphaned results",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Duplicate sample_ids",
+      "status": "PASS",
+      "message": "",
+      "time_ms": null
+    },
+    {
+      "name": "Recent results (7 days)",
+      "status": "INFO",
+      "message": "6 records",
+      "time_ms": null
+    },
+    {
+      "name": "Average query time",
+      "status": "PASS",
+      "message": "0.2ms",
+      "time_ms": null
+    },
+    {
+      "name": "Connection time",
+      "status": "PASS",
+      "message": "14.0ms",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 1/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 2/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 3/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 4/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 5/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 6/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 7/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 8/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 9/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Connection 10/10",
+      "status": "PASS",
+      "message": "Opened",
+      "time_ms": null
+    },
+    {
+      "name": "Opened 10 connections",
+      "status": "PASS",
+      "message": "134ms",
+      "time_ms": null
+    }
+  ],
+  "errors": [
+    "Table 'specimen': MISSING",
+    "Specimen table: MISSING - This will cause errors!",
+    "Permission tests: Unread result found"
+  ],
+  "warnings": [],
+  "passed": 26,
+  "failed": 3
+}
